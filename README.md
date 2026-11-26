@@ -1,58 +1,69 @@
 <p align="center"><strong>English</strong> · <a href="README.es.md">Español</a></p>
 
-<div align="center">
-
 # GeoNormML
 
-October 27 operational decision: PetroPyQAPF adopts the frozen v5 final selector outputs, volcanic HistGradientBoosting and plutonic RandomForest. Internal selection macro F1 is 0.635 / 0.389; external evaluation remains pending. Legacy is retained. See the [decision and limitations](docs/revisiones/adopcion_petropyqapf_v5_20261027.md); this does not replace the historical CPG XXIII results or establish external validity.
+**Geochemical classification of igneous rocks.** GeoNormML combines whole-rock
+chemistry, CIPW normative minerals and, in experimental runs, spatial context.
+It supports data preparation, model comparison and documented validation.
 
-[Work guide (Spanish)](docs/GUIA_DE_TRABAJO.md) · [Documentation index (Spanish)](docs/README.md) · [Script catalogue (Spanish)](scripts/README.md)
-
-**Petrographically informed machine learning for whole-rock geochemistry**
-
-Build traceable rock-classification experiments from cleaned geochemical data,
-normative mineral features, spatial context and reproducible model evaluation.
-
-[![Status: research](https://img.shields.io/badge/status-research-f59e0b)](#project-status)
 [![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-2563eb)](pyproject.toml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/)
 [![GeoNormPy](https://img.shields.io/badge/normative%20engine-GeoNormPy-0f766e)](https://github.com/jordan-zav/GeoNormPy)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-0f766e)](LICENSE)
 
-</div>
+[Installation](#installation) · [Current model evaluation](#current-model-evaluation) ·
+[Work guide (Spanish)](docs/GUIA_DE_TRABAJO.md) · [Documentation](docs/README.md) ·
+[Script catalogue](scripts/README.md)
 
 > [!IMPORTANT]
-> GeoNormML is a research repository. The source datasets and trained model
-> artifacts are intentionally excluded because they require separate provenance,
-> permissions and storage. The repository alone is not a pretrained classifier.
+> The repository contains research code and documentation. Source datasets and
+> trained weights are kept separately under their applicable access conditions.
 
-> The official curated baseline contains **2,755 samples**. The
-> [baseline correction](docs/revisiones/curated_baseline_correction_20260920.md) supersedes
-> the earlier 2,651-row filtering experiment. Remove spatial join repetitions,
-> preserve every curated sample ID and record additional checks as review warnings.
+## Current model evaluation
 
-## Current operational state
+PetroPyQAPF adopted the frozen v5 models on **27 October 2026**. The metrics
+evaluate the model-selection procedure using internal nested validation in
+which related samples were kept together.
 
-The adopted application models are the frozen v5 outputs selected on 27 October:
-HistGradientBoosting balanced15 for volcanic rocks (12 features) and RandomForest
-reference_leaf3 for plutonic rocks (41 features). The plutonic contract uses
-GeoNormPy 1.1.0, Verma 2003 profile 1.0, fixed ferric fraction 0.15 and calcite as
-an explicit carbonate assumption. The apatite feature combines Ap and FAp.
-Coordinates are not predictors. The source population remains 2,755 curated IDs;
-1,725 volcanic and 976 plutonic observations belong to the common eligible set.
-The other 54 observations remain in the source and coverage records.
+| Domain | Model adopted in PetroPyQAPF | Features | Eligible samples | Mean accuracy | Mean macro-F1 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Volcanic | HistGradientBoosting (balanced15) | 12 | 1,725 | 74.6% | 0.635 |
+| Plutonic | RandomForest (reference_leaf3) | 41 | 976 | 53.1% | 0.389 |
 
-| Evidence | VOL | PLU | Interpretation |
-| --- | --- | --- | --- |
-| Internal selector mean macro F1 | 0.635 | 0.389 | Selection procedure, not an external score of the final fitted binary |
-| Independent external evaluation | Pending | Pending | New, uninspected data required |
-| External probability calibration | Not demonstrated | Not demonstrated | Probabilities are not individual reliability estimates |
+Independent evaluation of the final refitted models and external probability
+calibration are pending. The plutonic model supports interpretation alongside
+formal modal QAPF classification. [Adoption decision and limits](docs/revisiones/adopcion_petropyqapf_v5_20261027.md)
 
-The operational choice is documented in the
-[adoption decision](docs/revisiones/adopcion_petropyqapf_v5_20261027.md).
-Small differences between alternative algorithms do not demonstrate superiority.
-Plutonic predictions remain supporting information with important class-level
-limitations. Modal QAPF classification remains a separate formal workflow.
+The plutonic configuration uses GeoNormPy 1.1.0 with the Verma 2003 profile
+(version 1.0), a fixed ferric iron fraction of 0.15, calcite as the carbonate
+assumption and Ap + FAp for apatite. Neither deployed model uses coordinates.
+
+### How these scores relate to the congress results
+
+The congress study reported **accuracy**. Macro-F1 averages the F1 scores of
+individual classes with equal weight. The audit reproduced the historical
+protocol and calculated both metrics from its predictions.
+
+| Domain | Congress protocol: accuracy | Congress protocol: macro-F1 |
+| --- | ---: | ---: |
+| Volcanic | 80.5% | 0.750 |
+| Plutonic | 58.1% | 0.386 |
+
+In the controlled volcanic audit, switching from row-wise to grouped validation
+on the same 1,410 training samples reduced accuracy from **80.1% to 76.2%**
+and macro-F1 from **0.742 to 0.644**. Row-wise splits shared 25–31 sample groups
+per fold between training and validation. Grouped splits shared zero. In the
+plutonic audit, changing the features and evaluation population explained the
+main accuracy differences studied. [Protocol audit](docs/revisiones/causas_metricas_20261026.md) ·
+[Conference and software citation](CITATION.cff)
+
+### Dataset coverage
+
+The curated source contains **2,755 sample IDs**. The v5 comparison covered
+2,701 eligible samples. The remaining 54 records are retained and documented.
+The [dataset audit](docs/revisiones/curated_baseline_correction_20260920.md)
+explains which repeated rows were introduced by spatial joins and why the
+2,651-row filtering experiment remains separate.
 
 ## Generations and historical evidence
 

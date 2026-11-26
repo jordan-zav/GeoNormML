@@ -2,77 +2,91 @@
 
 # GeoNormML
 
-Decisión operativa del 27 de octubre: PetroPyQAPF adopta los pesos congelados de la selección final v5, HistGradientBoosting volcánico y RandomForest plutónico. Macro F1 interno del selector: 0,635 / 0,389; evaluación externa pendiente. Se conserva Legacy. Véase la [decisión y sus límites](docs/revisiones/adopcion_petropyqapf_v5_20261027.md); no reemplaza los resultados históricos del CPG XXIII ni acredita validez externa.
+**Clasificación geoquímica de rocas ígneas.** GeoNormML combina química de roca
+total, minerales normativos CIPW y, en ensayos exploratorios, contexto espacial.
+Incluye preparación de datos, comparación de modelos y evaluación documentada.
 
-Consulta el [estado vigente y los pendientes](docs/STATUS.es.md). La decisión v5
-sustituye la descripción de despliegue de informes anteriores, sin modificar
-sus resultados ni sus artefactos.
+[Instalación](#preparación-y-ejecución) · [Evaluación de los modelos actuales](#evaluación-de-los-modelos-actuales) ·
+[Guía de trabajo](docs/GUIA_DE_TRABAJO.md) · [Documentación](docs/README.md) ·
+[Catálogo de scripts](scripts/README.md)
 
-**Aprendizaje automático informado por petrografía para geoquímica de roca total.**
+> [!IMPORTANT]
+> El repositorio contiene el código de investigación y su documentación. Los
+> datos fuente y los pesos entrenados se conservan por separado conforme a sus
+> condiciones de acceso.
 
-Construye experimentos trazables de clasificación a partir de análisis químicos,
-minerales normativos, contexto espacial y evaluación reproducible.
+## Evaluación de los modelos actuales
 
-> Repositorio de investigación: los datos fuente y modelos entrenados se
-> mantienen fuera de Git. Clonar el código no proporciona un clasificador
-> preentrenado ni permisos para redistribuir datos.
+PetroPyQAPF adoptó los modelos congelados de v5 el **27 de octubre de 2026**.
+Las métricas describen el procedimiento de selección mediante validación
+interna anidada, manteniendo juntas las muestras relacionadas.
 
-## Empieza por la documentación
+| Dominio | Modelo adoptado en PetroPyQAPF | Variables | Muestras elegibles | Exactitud media | Macro-F1 medio |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Volcánicas | HistGradientBoosting (balanced15) | 12 | 1.725 | 74,6 % | 0,635 |
+| Plutónicas | RandomForest (reference_leaf3) | 41 | 976 | 53,1 % | 0,389 |
 
-- [Guía de trabajo en español](docs/GUIA_DE_TRABAJO.md).
-- [Índice documental](docs/README.md).
-- [Catálogo de scripts](scripts/README.md).
-- [Corrección de la base curada](docs/revisiones/curated_baseline_correction_20260920.md).
+La evaluación externa independiente de los pesos reajustados y la calibración
+externa de probabilidades están pendientes. El modelo plutónico sirve de apoyo
+a la interpretación y la clasificación modal QAPF conserva su función formal.
+[Decisión de adopción y límites](docs/revisiones/adopcion_petropyqapf_v5_20261027.md)
 
-La base oficial conserva **2.755 muestras**. El experimento con 2.651 filas no
-es la referencia oficial. Se eliminan repeticiones de uniones espaciales, se
-conservan los identificadores curados y se registran revisiones adicionales sin
-descartar muestras silenciosamente.
+La configuración plutónica usa GeoNormPy 1.1.0, el perfil Verma 2003
+(versión 1.0), una fracción férrica fija de 0,15, calcita como supuesto para los
+carbonatos y Ap + FAp para la apatita. Los modelos adoptados prescinden de las
+coordenadas como predictores.
 
-**GeoNormPy / GeoNormML Legacy** identifica el trabajo técnico presentado en el
-**XXIII Congreso Peruano de Geología**. Se conservan sus resultados históricos.
-GeoNormPy 1.0.0 también se identifica como Legacy; la compatibilidad corregida
-de 1.1.0 no es idéntica al motor anterior. El baseline histórico curated_grouped_v2 conserva dos modelos combined_core.
-La adopción operativa actual corresponde a v5, descrita arriba.
-[Referencia al trabajo técnico y cita del software](CITATION.cff) · [CPG XXIII](https://congresosgp.org.pe/).
+### Cómo se relacionan estas cifras con las del congreso
 
-Consulta la [decisión de versiones y métricas](docs/revisiones/modelos_legacy_y_vigentes.md).
+El trabajo del congreso informó **exactitud**. El macro-F1 promedia el F1 de
+cada clase con el mismo peso. La auditoría reprodujo el protocolo histórico
+y calculó ambas métricas a partir de sus predicciones.
 
-La [comparación controlada](docs/revisiones/causas_metricas_20261026.md) reproduce
-el resumen Legacy y separa el efecto de agrupación, población y variables.
+| Dominio | Protocolo del congreso: exactitud | Protocolo del congreso: macro-F1 |
+| --- | ---: | ---: |
+| Volcánicas | 80,5 % | 0,750 |
+| Plutónicas | 58,1 % | 0,386 |
 
-## Estado operativo y alcance
+En la auditoría de volcánicas, pasar de una validación por filas a una por
+grupos con las mismas 1.410 muestras redujo la exactitud de **80,1 % a 76,2 %**
+y el macro-F1 de **0,742 a 0,644**. La división por filas compartía entre 25 y
+31 grupos por partición entre entrenamiento y validación. La división por
+grupos eliminó ese solapamiento. En plutónicas, el cambio de variables y de
+población evaluada explicó las principales diferencias de exactitud estudiadas.
+[Auditoría de protocolos](docs/revisiones/causas_metricas_20261026.md) ·
+[Referencia al congreso y cita del software](CITATION.cff)
 
-| Aspecto | Volcánicas | Plutónicas |
-| --- | --- | --- |
-| Modelo adoptado v5 | HistGradientBoosting balanced15 | RandomForest reference_leaf3 |
-| Variables | 12 | 41 |
-| Muestras elegibles | 1.725 | 976 |
-| Macro F1 medio interno del selector | 0,635 | 0,389 |
-| Evaluación externa independiente | Pendiente | Pendiente |
+### Cobertura de los datos
 
-Las métricas describen el procedimiento interno de selección; no una evaluación
-externa de los pesos reajustados. Las probabilidades no tienen calibración externa
-demostrada. El desempeño plutónico exige límites visibles y revisión por clase.
-La clasificación modal QAPF conserva su función formal.
+La base curada conserva **2.755 identificadores de muestra**. La comparación
+v5 abarcó 2.701 muestras elegibles. Los 54 registros restantes se conservaron y
+documentaron. La [auditoría de la base](docs/revisiones/curated_baseline_correction_20260920.md)
+describe las filas repetidas que introdujeron los cruces espaciales y mantiene
+el experimento de 2.651 filas como antecedente independiente.
 
-PLU utiliza GeoNormPy 1.1.0, Verma2003 versión 1.0, fracción férrica fija 0,15,
-calcita como supuesto y Ap más FAp. No se utilizan coordenadas como predictores.
-La población fuente conserva 2.755 IDs; los 54 registros fuera de la población
-común se mantienen en la fuente y en los informes de cobertura.
+## Versiones y evidencia histórica
 
-Las comparaciones anidadas v3/v4 y los diagnósticos de estabilidad v5 ya se
-realizaron. No deben seguir apareciendo como trabajo sin ejecutar. El holdout
-histórico se consultó y participó en reajustes posteriores: no es una nueva prueba
-ciega. La validación por grupos no demuestra transferencia geográfica.
+- **CPG XXIII Legacy.** Conserva los resultados del trabajo técnico presentado
+  en el XXIII Congreso Peruano de Geología. El perfil corregido de compatibilidad
+  de GeoNormPy 1.1.0 es distinto del motor histórico 1.0.0.
+- **curated_grouped_v2.** Referencia histórica con validación agrupada, XGBoost
+  para volcánicas y RandomForest para plutónicas. Su prueba reservada se examinó
+  y pasó a formar parte de reajustes posteriores.
+- **v3 y v4.** Comparaciones anidadas de candidatos, con población y límites
+  documentados en los informes de cada ronda.
+- **v5.** Comparaciones de estabilidad y adopción operativa. El reajuste final
+  usa las muestras elegibles de cada dominio. Su evaluación externa queda pendiente.
 
-Los exportadores históricos y CURRENT_GENERATION conservan su identidad previa
-por compatibilidad. generation_catalog(include_operational=True) añade
-operational_adoption para identificar v5 sin modificar el snapshot histórico.
+Consulta el [estado del proyecto](docs/STATUS.es.md), el
+[estudio de estabilidad](docs/revisiones/estabilidad_y_alternativas_20261027.md)
+y la [decisión sobre las versiones históricas](docs/revisiones/modelos_legacy_y_vigentes.md).
+Los exportadores históricos y CURRENT_GENERATION conservan sus identificadores
+por compatibilidad. El catálogo permite consultar el contrato de adopción
+operativa por separado.
 
-El siguiente paso científico es una evaluación con datos nuevos e independientes.
-El [plan de evaluación externa](docs/EXTERNAL_VALIDATION.md) distingue ese trabajo
-pendiente de las comprobaciones técnicas que ya se pueden ejecutar.
+La [evaluación externa propuesta](docs/EXTERNAL_VALIDATION.md) requiere datos
+independientes. La validación interna por grupos evalúa la separación de muestras
+relacionadas y deja pendiente medir cuánto se generaliza entre regiones.
 
 ## Flujo de trabajo
 
