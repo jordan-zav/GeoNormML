@@ -1,5 +1,7 @@
 # Documentación de GeoNormML
 
+[Referencia peruana y modelos congelados](BASELINE_PERU.md).
+
 [Uso del paquete instalado](USAGE.es.md) · [Installed application guide](USAGE.md).
 
 [Estado vigente y pendientes](STATUS.es.md) · [Current status](STATUS.md) ·

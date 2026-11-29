@@ -1,5 +1,7 @@
 <p align="center"><a href="README.md">English</a> · <strong>Español</strong></p>
 
+[Referencia peruana y modelos congelados](docs/BASELINE_PERU.md).
+
 # GeoNormML
 
 **Clasificación geoquímica de rocas ígneas.** GeoNormML combina química de roca

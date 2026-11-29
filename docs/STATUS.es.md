@@ -1,5 +1,7 @@
 # GeoNormML: estado vigente y pendientes
 
+[Referencia peruana y modelos congelados](BASELINE_PERU.md).
+
 [English](STATUS.md) · [Índice documental](README.md)
 
 Actualizado el 2 de noviembre de 2026.

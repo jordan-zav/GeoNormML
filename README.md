@@ -1,5 +1,7 @@
 <p align="center"><strong>English</strong> · <a href="README.es.md">Español</a></p>
 
+[Peru baseline and frozen model references](docs/BASELINE_PERU.md).
+
 # GeoNormML
 
 **Geochemical classification of igneous rocks.** GeoNormML combines whole-rock
