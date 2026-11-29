@@ -26,6 +26,8 @@ def test_missing_alkalis_are_not_interpreted_as_low_alkalis():
         "pass", "insufficient_input", "insufficient_input", "would_exclude",
     ]
     assert output.loc[1, "missing_core"] == "Na2O|K2O"
+    assert output.loc[1, "missing_historical_inputs"] == "Na2O|K2O"
+    assert output.loc[2, "missing_historical_inputs"] == "SiO2|LOI"
     assert output.loc[2, "invalid_numeric"] == "SiO2|LOI"
     assert output.loc[2, "label_evidence_status"] == "chemistry_derived"
 

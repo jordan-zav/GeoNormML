@@ -21,14 +21,15 @@ NUMERIC = list(dict.fromkeys([*OXIDE_FEATURES_CORE, *HISTORICAL]))
 REQUIRED = ["ID_Final", "Source", "LAB_ID", "ROCK TYPE", "ROCK_NAME"]
 AUDIT_COLUMNS = [
     "input_record", "missing_core", "invalid_numeric", "repeated_id", "core_match_in_baseline",
-    "lab_match_in_baseline", "label_evidence_status", "historical_flag", "historical_status",
+    "lab_match_in_baseline", "label_evidence_status", "missing_historical_inputs",
+    "historical_flag", "historical_status",
 ]
 
 
 def numeric_values(frame):
-    raw = frame.reindex(columns=NUMERIC).fillna("").astype(str).apply(lambda col: col.str.strip())
+    raw = frame.reindex(columns=NUMERIC).astype("string").fillna("").apply(lambda col: col.str.strip())
     numbers = raw.apply(pd.to_numeric, errors="coerce")
-    finite = np.isfinite(numbers)
+    finite = np.isfinite(numbers).fillna(False)
     return numbers.where(finite), raw.ne("") & ~finite
 
 
@@ -72,7 +73,11 @@ def audit_cohort(frame, reference=None):
     output.loc[evidence.eq("chemistry"), "label_evidence_status"] = "chemistry_derived"
     output.loc[identity["ROCK_NAME"].isna(), "label_evidence_status"] = "missing_label"
 
-    assessable = numbers[HISTORICAL].notna().all(axis=1)
+    missing_historical = numbers[HISTORICAL].isna()
+    output["missing_historical_inputs"] = missing_historical.apply(
+        lambda row: "|".join(row.index[row]), axis=1
+    )
+    assessable = ~missing_historical.any(axis=1)
     output["historical_flag"] = pd.Series(pd.NA, index=frame.index, dtype="Int64")
     output.loc[assessable, "historical_flag"] = recompute_quality_flag(numbers.loc[assessable])
     output["historical_status"] = output.historical_flag.map(

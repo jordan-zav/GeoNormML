@@ -1,4 +1,4 @@
-# External evaluation preparation
+﻿# External evaluation preparation
 
 Status: prerequisites and protocol outline; not an executed external evaluation.
 This document does not alter the frozen v3/v4/v5 experimental plans.
@@ -91,7 +91,8 @@ and optionally --reference BASELINE_CSV. It writes observations.csv, coverage.cs
 and summary.json. It retains all rows. The exact comparison checks source plus
 laboratory ID and complete core chemistry. Missing comparison fields produce
 blank results, and different source aliases or rounded values require additional
-provenance checks. The historical flag is evaluated on complete numeric inputs.
+provenance checks. The historical flag is evaluated on complete numeric inputs. The per-row
+missing_historical_inputs column lists values that prevented evaluation.
 This avoids interpreting missing alkalis as measured zero, but means the audit
 does not replay all historical decisions on incomplete samples. The inventory
 does not by itself establish model applicability or label independence.
