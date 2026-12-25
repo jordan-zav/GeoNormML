@@ -179,11 +179,7 @@ environment under the resource directory configured for your machine:
     python -m pip check
     python -m pytest -q
 
-If this machine has DEVRESOURCES_RUN.cmd, run commands through that local
-launcher to preserve workspace locks and session-specific temporary paths.
-The launcher itself is not distributed. The [work guide](docs/GUIA_DE_TRABAJO.md)
-lists the environment locations used on the PC and laptop; do not copy one
-machine's path blindly to another.
+Run development commands inside an isolated virtual environment. The [work guide](docs/GUIA_DE_TRABAJO.md) describes how to set up and validate the local environment.
 
 The reusable package can then be imported as <code>geonormml</code>. Full pipeline runs
 also require the private local datasets referenced by the project scripts.

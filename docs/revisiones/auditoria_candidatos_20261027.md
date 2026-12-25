@@ -63,6 +63,6 @@ Para la siguiente ejecución se deben registrar los parámetros completos de cad
 - Se contrastaron clases, columnas, conteos y parámetros principales de los pesos finales con los metadatos y las definiciones actuales.
 - Las pruebas previas del adaptador compararon las variables de 2.701 filas y predicciones de prueba de ambos dominios. Eso verifica compatibilidad de inferencia, no calidad predictiva externa.
 
-La evidencia privada, incluyendo resultados por clase, está en D:\DevResources\Projects\GeoNormML\Reports\CandidateAudit\2026-10-27\audit_with_previous_parameters.json. El script reproducible es scripts/audit_candidate_generation.py; requiere --run CARPETA_DE_CANDIDATOS y --output ARCHIVO_NUEVO. Solo lee los artefactos originales y escribe la evidencia nueva; no entrena ni sustituye pesos.
+La evidencia privada, incluyendo resultados por clase, está en el directorio local privado de reportes de auditoría (`audit_with_previous_parameters.json`). El script reproducible es scripts/audit_candidate_generation.py; requiere --run CARPETA_DE_CANDIDATOS y --output ARCHIVO_NUEVO. Solo lee los artefactos originales y escribe la evidencia nueva; no entrena ni sustituye pesos.
 
 Las pruebas de software y la auditoría no equivalen a un benchmark completo. El próximo paso es definir y ejecutar la comparación ampliada antes de elegir modelos para producción.

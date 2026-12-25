@@ -13,7 +13,7 @@
   con una referencia de Excel int64, aunque los valores fueran idénticos.
   La prueba original reproducía el fallo; ahora pasa. Se añadieron controles
   de tipo portable y rechazo de mediciones cambiadas.
-- Se preparó un entorno aislado en D:\DevResources\Projects\GeoNormML-11cc092a72\.venv,
+- Se preparó un entorno virtual aislado local,
   instalado desde requirements.txt y las restricciones científicas existentes.
 - Los tótems Python e Illustrator resuelven sus imágenes en docs/figuras y
   usan salidas locales configurables, en lugar de escribir por defecto en I:.
@@ -69,6 +69,6 @@ Illustrator, se migraron bases, se eliminaron archivos o se publicaron cambios.
 ## Evidencia local
 
 Los inventarios de conservación, los traslados y el resultado de la comprobación
-están en O:\0. Projects\RepoSyncLogs, con prefijo geonormml y fecha 20261025.
+están en el registro local de sincronización, con prefijo geonormml y fecha 20261025.
 La [guía de trabajo](../GUIA_DE_TRABAJO.md) contiene los comandos para validar
 el proyecto con su entorno aislado.

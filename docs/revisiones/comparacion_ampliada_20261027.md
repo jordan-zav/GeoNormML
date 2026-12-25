@@ -85,7 +85,7 @@ La geología y ubicación aportan señal, pero agrupar réplicas no impide compa
 - El protocolo se amplió después de inspeccionar v3. La evidencia sigue siendo interna y exploratoria, aunque cada ajuste respete la separación entre entrenamiento y evaluación.
 - No se eliminaron muestras originales, no se sobrescribieron pesos vigentes y se verificó que los 68 archivos originales auditados permanecen intactos.
 
-Los pesos, plan completo, puntos de reanudación y predicciones privadas están en D:\DevResources\Projects\GeoNormML\CandidateModels\expanded_nested_v4_20261027. La revisión independiente y controles están en D:\DevResources\Projects\GeoNormML\Reports\ExpandedRuns\review_20261027.json. Datos y pesos no se suben al repositorio.
+Los pesos, plan completo, puntos de reanudación y predicciones privadas están en el directorio local privado de modelos candidatos (`expanded_nested_v4_20261027`). La revisión independiente y controles están en el directorio privado de reportes (`review_20261027.json`). Datos y pesos no se suben al repositorio.
 
 Scripts: inspect_expanded_inputs para cobertura; build_expanded_models.ps1 para recursos y bloqueos; train_expanded_generation para entrenamiento aislado, con --resume sujeto a hashes y configuración; review_expanded_generation para verificar evidencia y calcular el control vigente emparejado. Usar siempre un destino nuevo para nuevas ejecuciones y revisiones.
 

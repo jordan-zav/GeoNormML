@@ -36,7 +36,7 @@ La fracción férrica atómica fija de 0,15 y la asignación de carbonato a calc
 
 El plan se congeló antes del entrenamiento. Su SHA-256 es 5b3d804497298168ae80849aad789393b87c9625bfe54386079b12e6f09f9bad. La revisión independiente recalculó las métricas, comprobó la separación de grupos y verificó que los 68 archivos originales auditados no cambiaron.
 
-Los resultados y pesos privados están en D:\DevResources\Projects\GeoNormML\CandidateModels\profiles_nested_v3_20261026. No se incorporan al repositorio datos, pesos ni credenciales.
+Los resultados y pesos privados están en el directorio local privado de modelos candidatos (`profiles_nested_v3_20261026`). No se incorporan al repositorio datos, pesos ni credenciales.
 
 - scripts/train_candidate_generation.py --output CARPETA_NUEVA genera una ejecución sin sobrescribir resultados.
 - scripts/prepare_candidate_transfer.py --run CARPETA prepara el esquema de transferencia; --check comprueba su reproducción.

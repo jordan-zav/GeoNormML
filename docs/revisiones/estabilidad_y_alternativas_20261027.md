@@ -26,7 +26,7 @@ Con cinco folds externos se entrena aproximadamente con el 80 % del desarrollo; 
 
 Las réplicas permanecen juntas por identidad de laboratorio, química principal idéntica y agrupaciones previas. Imputación, escalado y PCA se ajustan dentro del entrenamiento correspondiente. Los pesos de clase se calculan con sus etiquetas de entrenamiento. CatBoost usa categorías nativas y valores numéricos ausentes. HistGB tiene desactivada su validación aleatoria interna; SVM no calcula probabilidades, cuya calibración requiere otro protocolo por grupos.
 
-Se realizaron 4.416 ajustes principales, incluidos controles y diagnóstico geográfico. La revisión añadió 42 controles emparejados y dos ajustes de candidatos por familia. Se reutilizó el entorno en D:\DevResources, con máximo dos ajustes pesados simultáneos. CatBoost 1.2.10 se añadió como dependencia opcional de investigación, sin cambiar las dependencias base fijadas.
+Se realizaron 4.416 ajustes principales, incluidos controles y diagnóstico geográfico. La revisión añadió 42 controles emparejados y dos ajustes de candidatos por familia. Se reutilizó el entorno virtual aislado local, con máximo dos ajustes pesados simultáneos. CatBoost 1.2.10 se añadió como dependencia opcional de investigación, sin cambiar las dependencias base fijadas.
 
 ## Media de las tres semillas con cinco folds
 
@@ -101,8 +101,8 @@ Además de los dos pesos principales, se ajustaron dos candidatos ExtraTrees usa
 
 La revisión reprodujo particiones desde sus semillas, comprobó ausencia de réplicas compartidas y recalculó las puntuaciones internas y externas con las funciones de scikit-learn. Se verificaron los hashes de los 68 originales, código congelado, inputs y pesos. Los originales permanecen intactos. Las predicciones internas se conservan para auditar sin repetir todos los ajustes.
 
-- Principal: D:\DevResources\Projects\GeoNormML\CandidateModels\partition_stability_v5_20261027.
-- Revisión, candidatos de familia y figuras PNG/SVG: D:\DevResources\Projects\GeoNormML\Reports\StabilityRuns\review_20261027.
+- Principal: directorio local privado de modelos candidatos (`partition_stability_v5_20261027`).
+- Revisión, candidatos de familia y figuras PNG/SVG: directorio local privado de reportes (`review_20261027`).
 - La figura stability_macro_f1 resalta en rojo el mayor promedio entre familias, sin indicar significancia estadística.
 - Pruebas locales: 83 aprobadas, incluyendo CatBoost y auditorías opcionales de datos. Ruff y pip check correctos.
 - Datos, coordenadas, predicciones individuales y pesos permanecen fuera de Git.

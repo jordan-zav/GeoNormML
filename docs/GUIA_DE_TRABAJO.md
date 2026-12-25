@@ -37,14 +37,7 @@ sus datos de entrenamiento no son una evaluación externa.
 
 Cada equipo conserva su entorno aislado y sus lanzadores locales:
 
-| Equipo | Intérprete comprobado |
-| --- | --- |
-| PC con código en O: | D:/DevResources/Projects/GeoNormML-11cc092a72/.venv/Scripts/python.exe |
-| Laptop con código en E: | D:/DevResources/Projects/GeoNormML/py311/Scripts/python.exe |
-
-Usa el intérprete del equipo actual mediante su DEVRESOURCES_RUN.cmd, cuando
-esté configurado. No modifiques el Python global ni traslades estas rutas a
-otra máquina como si fueran universales. En otro entorno aislado, instala
+Usa un entorno virtual Python aislado por máquina y no modifiques el Python global. En cualquier entorno nuevo, instala
 requirements.txt desde la raíz del proyecto y ejecuta pytest, Ruff y pip check.
 
 El lanzador coordina los bloqueos y crea temporales propios en Sessions.

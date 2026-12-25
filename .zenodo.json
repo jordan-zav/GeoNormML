@@ -1,0 +1,28 @@
+{
+  "title": "GeoNormML: Petrographically informed machine learning for whole-rock geochemistry",
+  "version": "0.1.0",
+  "upload_type": "software",
+  "description": "Petrographically informed machine learning toolkit and API/CLI for whole-rock geochemistry built on GeoNormPy CIPW normative mineralogy.",
+  "creators": [
+    {
+      "name": "Zavaleta Reyes, Jordan Angel Luciano",
+      "affiliation": "Universidad Nacional de Ingeniería (UNI)"
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "geochemistry",
+    "machine learning",
+    "CIPW",
+    "igneous petrology",
+    "QAP",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jordan-zav/GeoNormML",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
